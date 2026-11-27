@@ -1,4 +1,4 @@
-# Glossário: Diário de Sessões
+# Glossário: Canhoto
 
 **Cinema**: um local de exibição, identificado pelo nome com a unidade ("Kinoplex São Luiz"). Guarda endereço, cidade, latitude e longitude (para o pino no mapa). Tem uma ou mais Salas.
 
