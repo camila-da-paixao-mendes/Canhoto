@@ -53,6 +53,8 @@ O núcleo não depende de banco nem de framework, então trocar a forma de guard
 ## 📚 Documentação
 
 - [Glossário](GLOSSARY.md): o vocabulário do projeto (o que é uma Sessão, um Registro...)
+- [Modelo de dados](docs/modelo-de-dados.png): as tabelas e como elas se relacionam
+- [Apostila](docs/apostila.md): o que aprendi construindo o projeto
 - [Decisões de arquitetura (ADRs)](docs/adr/): o que foi decidido e por quê
 - [Plano da etapa 1](.scratch/etapa-1-nucleo/spec.md) e suas [tarefas](.scratch/etapa-1-nucleo/issues/)
 
