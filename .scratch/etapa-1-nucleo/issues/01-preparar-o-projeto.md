@@ -6,9 +6,9 @@ Plano: `../spec.md`
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] JUnit 5 adicionado ao projeto Maven, e os testes rodam pelo Maven e pelo IntelliJ
-- [ ] Pacotes das camadas criados: `model`, `service`, `repository` (ver ADR 0002)
-- [ ] Um primeiro teste passa
-- [ ] O programa abre um menu no terminal e sai quando a pessoa escolhe sair
+- [x] JUnit 5 adicionado ao projeto Maven, e os testes rodam pelo Maven e pelo IntelliJ
+- [x] Pacotes das camadas criados: `model`, `service`, `repository` (ver ADR 0002)
+- [x] Um primeiro teste passa
+- [x] O programa abre um menu no terminal e sai quando a pessoa escolhe sair
