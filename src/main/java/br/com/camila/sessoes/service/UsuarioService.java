@@ -1,6 +1,9 @@
 package br.com.camila.sessoes.service;
 
+import br.com.camila.sessoes.model.Usuario;
 import br.com.camila.sessoes.repository.UsuarioRepository;
+
+import java.util.List;
 
 public class UsuarioService {
     private final UsuarioRepository repositorio;
@@ -9,8 +12,13 @@ public class UsuarioService {
         this.repositorio = repositorio;
     }
 
-    void cadastrar(String nome) {
-        usuarios.add(nome);
+    public void cadastrar(String nome) {
+        Usuario usuario = new Usuario(nome);
+        repositorio.salvar(usuario);
+    }
+
+    public List<Usuario> listar() {
+        return repositorio.listarTodos();
     }
 
 }
