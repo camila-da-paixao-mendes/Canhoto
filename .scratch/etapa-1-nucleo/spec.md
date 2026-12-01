@@ -75,6 +75,7 @@ Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas
 - Ligar os Filmes à base do TMDB (etapa posterior).
 - Validar dados compartilhados: confirmar que um Cinema, uma Sala ou uma Sessão cadastrados existem de verdade.
 - Ver as Sessões dos amigos (rede social).
+- Escolher o idioma da interface (português ou inglês). A interface é construída primeiro em português; o código já é em inglês.
 - Detalhes técnicos: sistema de som e formato de tela da Sala; 2D/3D, tecnologia de projeção e dublado/legendado da Sessão. Estão no Glossário, para uma etapa futura.
 - Sessões futuras ("vou ver").
 - Usuários cadastrando Cinemas e evitando Cinemas repetidos.

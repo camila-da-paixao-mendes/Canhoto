@@ -1,66 +1,69 @@
 # 🎟️ Canhoto
 
-**Um diário das suas idas ao cinema, focado na sala, não só no filme.**
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-Como o canhoto do ingresso que a gente guarda depois da sessão: cada ida ao cinema vira uma lembrança.
+**A diary of your trips to the movies, focused on the auditorium, not just the movie.**
+
+*Canhoto* is Portuguese for "ticket stub": the piece of the ticket you keep after the screening. Every trip to the movies becomes a memory.
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)
 ![JUnit](https://img.shields.io/badge/JUnit-5-25A162?logo=junit5&logoColor=white)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
 
-> "Hoje peguei a sessão das 10h na Sala 2 do Kinoplex São Luiz."
+> "Today I caught the 10 a.m. screening in Auditorium 2 at Kinoplex São Luiz."
 
-Os apps de cinema registram **o filme**. O Canhoto registra **a experiência**: em qual cinema, em qual sala, em qual assento, e como foi estar lá. É como um Letterboxd das salas de cinema.
+Movie apps log **the movie**. Canhoto logs **the experience**: which cinema, which auditorium, which seat, and what it was like to be there. Think of it as Letterboxd for movie theaters.
 
-## ✨ Funcionalidades
+## ✨ Features
 
-- **Registrar Sessões**: cinema, sala, filme, data e hora, assento, nota e comentário.
-- **Sessões compartilhadas**: se você e um amigo foram à mesma exibição, vocês estão na mesma Sessão.
-- **Histórico** de todas as suas idas ao cinema.
-- **Estatísticas**: cinema mais frequentado, assento preferido e mais.
-- **Avaliação das salas**: a nota de cada sala é a média das notas de todo mundo que esteve lá.
-- **Mapa** com um pino em cada cinema visitado. *(em breve)*
-- **Detalhes de cinéfilo**: tipo de sala (IMAX, XD, VIP...), som, projeção (digital, 35 mm...). *(em breve)*
-- Feito para cinemas comerciais **e** não comerciais, como cinematecas e centros culturais.
+- **Log screenings**: cinema, auditorium, movie, date and time, seat, rating and comment.
+- **Shared screenings**: if you and a friend went to the same showing, you are in the same Screening.
+- **History** of all your trips to the movies.
+- **Stats**: most visited cinema, favorite seat and more.
+- **Auditorium ratings**: each auditorium's rating is the average of everyone who has been there.
+- **Map** with a pin on every cinema you have visited. *(coming soon)*
+- **Cinephile details**: auditorium type (IMAX, XD, VIP...), sound, projection (digital, 35 mm...). *(coming soon)*
+- Built for commercial cinemas **and** non-commercial ones, like cinematheques and cultural centers.
 
 ## 🗺️ Roadmap
 
-| Etapa | O que entrega | Status |
+| Stage | Delivers | Status |
 |---|---|---|
-| 1 | Núcleo em Java puro, usado pelo terminal | 🚧 em andamento |
-| 2 | Banco de dados no Supabase (PostgreSQL) | ⏳ |
-| 3 | API web | ⏳ |
-| 4 | Interface web (HTML, CSS e JS) + mapa | ⏳ |
-| 5 | Vários usuários, com login | ⏳ |
+| 1 | Pure Java core, used from the terminal | 🚧 in progress |
+| 2 | Database on Supabase (PostgreSQL) | ⏳ |
+| 3 | Web API | ⏳ |
+| 4 | Web interface (HTML, CSS and JS) + map | ⏳ |
+| 5 | Multiple users, with login | ⏳ |
 | 6 | Deploy | ⏳ |
 
-## 🛠️ Tecnologias
+## 🛠️ Tech stack
 
-- **Agora:** Java 21, Maven, JUnit 5
-- **Planejado:** Supabase (PostgreSQL), HTML, CSS, JavaScript, Leaflet + OpenStreetMap
+- **Now:** Java 21, Maven, JUnit 5
+- **Planned:** Supabase (PostgreSQL), HTML, CSS, JavaScript, Leaflet + OpenStreetMap
 
-## 🧱 Como o projeto é organizado
+## 🧱 Architecture
 
-O código é dividido em camadas:
+The code is split into layers:
 
-- **model**: as coisas do domínio (Cinema, Sala, Sessão, Registro...)
-- **service**: as regras do app
-- **repository**: onde os dados ficam guardados
+- **model**: the domain concepts (`User`, `Cinema`, `Auditorium`, `Screening`, `Entry`...)
+- **service**: the app's rules
+- **repository**: where data is stored, behind interfaces
 
-O núcleo não depende de banco nem de framework, então trocar a forma de guardar os dados não mexe nas regras. O app é desenvolvido com **TDD** (testes primeiro).
+The core depends on no database or framework, so changing how data is stored does not touch the rules. The app is built with **TDD** (tests first).
 
-## 📚 Documentação
+## 📚 Documentation
 
-- [Glossário](GLOSSARY.md): o vocabulário do projeto (o que é uma Sessão, um Registro...)
-- [Modelo de dados](docs/modelo-de-dados.png): as tabelas e como elas se relacionam
-- [Apostila](docs/apostila.md): o que aprendi construindo o projeto
-- [Decisões de arquitetura (ADRs)](docs/adr/): o que foi decidido e por quê
-- [Plano da etapa 1](.scratch/etapa-1-nucleo/spec.md) e suas [tarefas](.scratch/etapa-1-nucleo/issues/)
+Planning documents are in Portuguese:
 
-## ▶️ Como rodar
+- [Glossary](GLOSSARY.md): the project's vocabulary, with the English term used in the code
+- [Data model](docs/modelo-de-dados.png): the tables and how they relate
+- [Architecture decisions (ADRs)](docs/adr/)
+- [Stage 1 spec](.scratch/etapa-1-nucleo/spec.md) and its [tickets](.scratch/etapa-1-nucleo/issues/)
 
-Requisitos: **JDK 21** e **Maven** (o IntelliJ já traz o Maven).
+## ▶️ Running
+
+Requirements: **JDK 21** and **Maven** (IntelliJ ships with Maven).
 
 ```bash
 git clone https://github.com/camila-da-paixao-mendes/DiarioSessoes.git
@@ -68,6 +71,6 @@ cd DiarioSessoes
 mvn test
 ```
 
-## 👩‍💻 Autora
+## 👩‍💻 Author
 
-Feito por **Camila da Paixão Mendes**, como projeto de estudo e portfólio.
+Built by **Camila da Paixão Mendes** as a study and portfolio project.

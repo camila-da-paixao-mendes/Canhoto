@@ -1,6 +1,8 @@
 # Apostila do Canhoto
 
-Resumo do que aprendi construindo o Canhoto. Atualizado em 30/11/2026.
+Resumo do que aprendi construindo o Canhoto. Atualizado em 01/12/2026.
+
+> **Atenção:** em 01/12/2026 o código passou para o inglês (ver a seção 11). Os exemplos desta apostila escritos antes disso usam os nomes antigos em português: `Usuario` agora é `User`, `UsuarioService` é `UserService`, `cadastrar` é `register`, e assim por diante.
 
 ---
 
@@ -339,3 +341,33 @@ Detalhes em [GLOSSARY.md](../GLOSSARY.md). O mais importante:
 - **Sessão** é a exibição: um Filme numa Sala, numa data e hora. É **compartilhada**: eu e meu amigo na mesma exibição estamos na mesma Sessão.
 - **Registro** é a **minha** participação numa Sessão: meu assento, minha nota, meu comentário.
 - A **nota da sala** é a média das notas de todos os Registros. É calculada, nunca digitada.
+
+---
+
+## 11. Código em inglês
+
+Decidi escrever o código em inglês porque é o padrão no mercado, inclusive fora do Brasil: qualquer dev do mundo lê `UserService.register()`. Os documentos de planejamento continuam em português, e o [glossário](../GLOSSARY.md) mostra o nome em inglês de cada termo.
+
+| Português | No código |
+|---|---|
+| Usuário | `User` |
+| Cinema | `Cinema` |
+| Sala | `Auditorium` |
+| Tipo de sala | `AuditoriumType` |
+| Filme | `Movie` |
+| Sessão | `Screening` |
+| Registro | `Entry` |
+| cadastrar / listar | `register` / `listAll` |
+| salvar / listar todos (repositório) | `save` / `findAll` |
+| repositório em memória | `InMemoryUserRepository` |
+
+Por que esses nomes:
+
+- **`Movie`** e não *film*: é o nome que a API do TMDB usa (`/movie/{id}`), e o app vai se ligar a ela no futuro.
+- **`Auditorium`** e não *theater*: nos EUA, *theater* é o **prédio inteiro** (a rede AMC se chama "AMC Theatres"), ou seja, o nosso `Cinema`. A sala, a AMC chama de *auditorium*. E ainda se parece com "auditório".
+- **`Screening`**: é exatamente "a exibição de um filme num horário", o sentido da nossa Sessão.
+- **`save`** e **`findAll`**: são os nomes que o Spring usa nos repositórios.
+- Em inglês, o adjetivo vem antes: `InMemoryUserRepository`, e não *UserRepositoryInMemory*.
+- Os textos que aparecem na tela continuam em português. No futuro, eles saem do código para arquivos de tradução, e a pessoa escolhe o idioma.
+
+Para renomear no IntelliJ sem quebrar nada: clicar no nome e apertar **Shift + F6**. Ele troca em todos os arquivos de uma vez. Depois, rodar os testes: se continuam verdes, a troca não quebrou nada.

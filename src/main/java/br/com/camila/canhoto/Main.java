@@ -1,30 +1,30 @@
-package br.com.camila.sessoes;
+package br.com.camila.canhoto;
 
-import br.com.camila.sessoes.repository.UsuarioRepositoryEmMemoria;
-import br.com.camila.sessoes.service.UsuarioService;
+import br.com.camila.canhoto.repository.InMemoryUserRepository;
+import br.com.camila.canhoto.service.UserService;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner entrada = new Scanner(System.in);
-        boolean rodando = true;
-        UsuarioService service = new UsuarioService(new UsuarioRepositoryEmMemoria());
+        Scanner input = new Scanner(System.in);
+        boolean running = true;
+        UserService userService = new UserService(new InMemoryUserRepository());
 
-        while (rodando) {
+        while (running) {
             System.out.println("=== Canhoto ===");
             System.out.println("Digite uma opção para prosseguir: \n [1] Cadastrar Usuário \n [0] Sair");
-            String opcao = entrada.nextLine().trim();
+            String option = input.nextLine().trim();
 
-            switch (opcao) {
+            switch (option) {
                 case "0" -> {
-                    rodando = false;
+                    running = false;
                 }
                 case "1" -> {
                     System.out.println("Qual o nome do usuário?");
-                    String nome = entrada.nextLine();
+                    String name = input.nextLine();
                     try {
-                        service.cadastrar(nome);
+                        userService.register(name);
                         System.out.println("Usuário cadastrado!");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
@@ -35,11 +35,7 @@ public class Main {
                 }
             }
         }
-        entrada.close();
+        input.close();
         System.out.println("Até a próxima");
-
-
     }
-
-
 }
