@@ -3,6 +3,7 @@ package br.com.camila.sessoes.service;
 import br.com.camila.sessoes.model.Usuario;
 import br.com.camila.sessoes.repository.UsuarioRepositoryEmMemoria;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
@@ -24,4 +25,38 @@ class UsuarioServiceTest {
         assertEquals(1, usuarios.size());
         assertEquals("Camila", usuarios.get(0).getNome());
     }
+
+    @Test
+    void naoCadastraNomeRepetido() {
+        UsuarioService service = new UsuarioService(new UsuarioRepositoryEmMemoria());
+        service.cadastrar("Camila");
+
+        assertThrows(IllegalArgumentException.class, () -> service.cadastrar("Camila"));
+
+        assertEquals(1, service.listar().size());
+
+
+    }
+
+    @Test
+    void naoCadastrarNomeVazio() {
+        UsuarioService service = new UsuarioService(new UsuarioRepositoryEmMemoria());
+
+
+        assertThrows(IllegalArgumentException.class, () -> service.cadastrar(""));
+        assertEquals(0, service.listar().size());
+
+    }
+
+    @Test
+    void naoCadastraNomeRepetidoComMaiusculasDiferentes() {
+        UsuarioService service = new UsuarioService(new UsuarioRepositoryEmMemoria());
+        service.cadastrar("Camila");
+
+        assertThrows(IllegalArgumentException.class, () -> service.cadastrar("camila"));
+        assertEquals(1, service.listar().size());
+
+    }
+
+
 }

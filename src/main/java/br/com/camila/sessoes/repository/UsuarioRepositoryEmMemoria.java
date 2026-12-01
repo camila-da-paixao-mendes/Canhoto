@@ -7,7 +7,7 @@ import java.util.List;
 
 public class UsuarioRepositoryEmMemoria implements UsuarioRepository{
 
-    private final List usuarios = new ArrayList<Usuario>();
+    private final List<Usuario> usuarios = new ArrayList<>();
 
     @Override
     public void salvar(Usuario usuario) {

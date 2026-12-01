@@ -229,6 +229,69 @@ public class Usuario {
 - `new ArrayList<>()`: cria uma lista de verdade.
 - `size()` dá o tamanho; `get(0)` pega o primeiro (a contagem começa no 0).
 
+### Comparar textos: `.equals()`, nunca `==`
+
+```java
+if (item.getNome().equals(nome)) { ... }
+```
+
+`==` em objetos (e `String` é objeto) confere se é **o mesmo objeto na memória**, não se o conteúdo é igual. Às vezes funciona por acaso, e o erro fica difícil de achar. Para comparar conteúdo, sempre `.equals()`.
+
+### Exceções: `throw` e `try/catch`
+
+Lançar (no Service, quando uma regra é quebrada):
+
+```java
+throw new IllegalArgumentException("Já existe um usuário com esse nome.");
+```
+
+- `throw` interrompe o método na hora: nada depois dele roda.
+- `IllegalArgumentException` já vem no Java e quer dizer "o argumento passado não é válido".
+
+Pegar (no menu, para o programa não quebrar):
+
+```java
+try {
+    service.cadastrar(nome);
+    System.out.println("Usuário cadastrado!");
+} catch (IllegalArgumentException e) {
+    System.out.println(e.getMessage());
+}
+```
+
+- Se der tudo certo no `try`, o `catch` é ignorado.
+- Se a exceção for lançada, o Java pula direto para o `catch` e o programa continua.
+- `e.getMessage()` devolve o texto escrito no `throw`: a mensagem fica num lugar só, no Service.
+
+### Testar que uma exceção acontece
+
+```java
+assertThrows(IllegalArgumentException.class, () -> service.cadastrar("Camila"));
+```
+
+- `assertThrows` passa se o código lançar aquela exceção, e falha se não lançar.
+- `() -> ...` é uma **lambda**: um pedaço de código guardado para rodar depois. O `assertThrows` precisa dela para ele mesmo rodar o código e ver se a exceção aparece.
+
+### Polimorfismo
+
+```java
+private final UsuarioRepository repositorio; // tipo da interface
+```
+
+Uma variável do tipo de uma interface aceita objetos de **qualquer classe que a implemente**. Hoje o Service recebe o `UsuarioRepositoryEmMemoria`; na etapa 2 vai receber um repositório do Supabase, sem mudar nada no Service. Se o tipo fosse a classe de memória, a do Supabase não seria aceita.
+
+### Devolver cópia da lista
+
+```java
+return List.copyOf(usuarios);
+```
+
+Devolver a lista do atributo deixaria quem recebe fazer `.add()` ou `.clear()` nela por fora. `List.copyOf` devolve uma cópia que não pode ser alterada.
+
+### Onde criar objetos que precisam durar
+
+O `UsuarioService` é criado **antes** do `while` do menu. Se fosse dentro, cada volta do laço criaria um repositório novo e vazio, e os cadastros sumiriam.
+
 ### Boas práticas
 
 - Não mostrar no menu opções que ainda não funcionam.

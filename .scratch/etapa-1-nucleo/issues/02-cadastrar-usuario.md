@@ -6,10 +6,10 @@ Plano: `../spec.md` (histórias 1 e 2)
 
 **Blocked by:** 01 (Preparar o projeto)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Usuário tem um nome
-- [ ] Cadastrar um Usuário com nome novo funciona
-- [ ] Cadastrar um nome que já existe dá aviso claro, sem derrubar o programa
-- [ ] Os dados ficam num repositório de Usuários (interface + versão em memória)
-- [ ] Testes pelo Serviço cobrem o cadastro e o nome repetido
+- [x] Usuário tem um nome
+- [x] Cadastrar um Usuário com nome novo funciona
+- [x] Cadastrar um nome que já existe dá aviso claro, sem derrubar o programa
+- [x] Os dados ficam num repositório de Usuários (interface + versão em memória)
+- [x] Testes pelo Serviço cobrem o cadastro e o nome repetido

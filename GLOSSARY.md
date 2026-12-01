@@ -17,4 +17,4 @@ _Evitar_: usar "sessão" para a ida pessoal de alguém (isso é Registro).
 
 **Nota da sala**: média das Notas de todos os Registros nas Sessões daquela Sala. É calculada, nunca digitada.
 
-**Usuário**: quem faz Registros. Na etapa 1 tem só um nome, que não pode repetir. Senha e login na etapa 5.
+**Usuário**: quem faz Registros. Na etapa 1 tem só um nome, que não pode ficar vazio nem repetir (a comparação ignora maiúsculas e espaços nas pontas; o nome é mostrado como foi digitado). Senha e login na etapa 5.
