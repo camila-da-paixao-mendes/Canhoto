@@ -459,7 +459,7 @@ int year = Integer.parseInt(yearText);
 
 O `nextLine()` sempre devolve texto. O `Integer.parseInt` transforma `"2021"` em `2021`. Se a pessoa digitar `"abc"`, ele lança `NumberFormatException`.
 
-### Dois `catch` e a ordem deles
+### Dois `catch` e a ordem deles (esse trecho saiu do menu e volta no ticket 05)
 
 ```java
 try {
