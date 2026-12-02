@@ -85,5 +85,6 @@ Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas
 
 - A Camila escreve o código. Agentes guiam com perguntas e revisam; não escrevem o código do app por ela.
 - **Validação futura (pergunta em aberto, não é desta etapa):** quando houver vários Usuários, quem garante que um Cinema, uma Sala ou uma Sessão foram cadastrados certo? A primeira pessoa também pode ter errado. Ideias da Camila: confirmar pelo ingresso (ex.: Ingresso.com para cinemas comerciais), mas o app também deve aceitar cinemas não comerciais (Cinemateca do MAM, CCBB), que não vendem por essas plataformas. Precisa de uma entrevista própria antes da etapa 5.
+- **Cinema cadastrado por usuários (futuro):** a Camila lembrou que um usuário pode não saber a latitude e a longitude. Quando usuários puderem cadastrar Cinemas, decidir se a coordenada vira opcional (no Java, `Double` que aceita `null`, nunca `0.0`, que é um ponto real no oceano) e como evitar Cinemas repetidos. Na etapa 1 só ela cadastra, então todos os campos são obrigatórios.
 - **Futuro social:** ver as Sessões dos amigos, como uma rede social. A Sessão compartilhada (ADR 0001) já prepara isso.
 - O núcleo precisa ficar independente de banco e framework, para que a etapa 2 só troque a implementação dos repositórios.
