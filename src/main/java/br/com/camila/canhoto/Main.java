@@ -3,11 +3,14 @@ package br.com.camila.canhoto;
 import br.com.camila.canhoto.model.Auditorium;
 import br.com.camila.canhoto.model.AuditoriumType;
 import br.com.camila.canhoto.model.Cinema;
+import br.com.camila.canhoto.model.Movie;
 import br.com.camila.canhoto.repository.InMemoryAuditoriumRepository;
 import br.com.camila.canhoto.repository.InMemoryCinemaRepository;
+import br.com.camila.canhoto.repository.InMemoryMovieRepository;
 import br.com.camila.canhoto.repository.InMemoryUserRepository;
 import br.com.camila.canhoto.service.AuditoriumService;
 import br.com.camila.canhoto.service.CinemaService;
+import br.com.camila.canhoto.service.MovieService;
 import br.com.camila.canhoto.service.UserService;
 
 import java.util.Scanner;
@@ -44,10 +47,11 @@ public class Main {
         CinemaService cinemaService = new CinemaService(new InMemoryCinemaRepository());
         AuditoriumService auditoriumService = new AuditoriumService(new InMemoryAuditoriumRepository());
         seedCinemas(cinemaService, auditoriumService);
+        MovieService movieService = new MovieService(new InMemoryMovieRepository());
 
         while (running) {
             System.out.println("=== Canhoto ===");
-            System.out.println("Digite uma opção para prosseguir: \n [1] Cadastrar Usuário \n [2] Listar cinemas \n [0] Sair");
+            System.out.println("Digite uma opção para prosseguir: \n [1] Cadastrar Usuário \n [2] Listar cinemas \n [3] Cadastrar filme \n [4] Listar filmes \n [0] Sair");
             String option = input.nextLine().trim();
 
             switch (option) {
@@ -70,6 +74,29 @@ public class Main {
                         for (Auditorium auditorium : auditoriumService.listByCinema(cinema)) {
                             System.out.println("- " + auditorium.getName() + ": " + (auditorium.getTypes().isEmpty() ? "Comum" : auditorium.getTypes()));
                         }
+                    }
+                }
+                case "3" -> {
+                    System.out.println("Qual o título do filme?");
+                    String title = input.nextLine();
+                    System.out.println("Qual o ano do filme?");
+                    String yearText = input.nextLine().trim();
+                    try {
+                        int year = Integer.parseInt(yearText);
+                        movieService.register(title, year);
+                        System.out.println("Filme cadastrado!");
+                    } catch (NumberFormatException e) {
+                        System.out.println("O ano precisa ser um número, como 2021.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+                case "4" -> {
+                    if (movieService.listAll().isEmpty()) {
+                        System.out.println("Nenhum filme cadastrado ainda.");
+                    }
+                    for (Movie movie : movieService.listAll()) {
+                        System.out.println("- " + movie.getTitle() + " (" + movie.getYear() + ")");
                     }
                 }
                 default -> {

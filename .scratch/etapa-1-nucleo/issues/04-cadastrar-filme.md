@@ -6,9 +6,11 @@ Plano: `../spec.md` (história 9)
 
 **Blocked by:** 01 (Preparar o projeto)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Filme guarda título e ano
-- [ ] Cadastrar e listar Filmes funciona
-- [ ] Mesmo título com anos diferentes são dois Filmes
-- [ ] Testes pelo Serviço cobrem cadastrar e listar
+- [x] Filme guarda título e ano
+- [x] Cadastrar e listar Filmes funciona
+- [x] Mesmo título com anos diferentes são dois Filmes
+- [x] Testes pelo Serviço cobrem cadastrar e listar
+
+Decisões (02/12/2026): título não pode ficar vazio; mesmo título e mesmo ano é proibido (ignorando maiúsculas); ano entre 1888 e o ano atual.

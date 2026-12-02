@@ -444,3 +444,56 @@ auditorium.getTypes().isEmpty() ? "Comum" : auditorium.getTypes()
 - Às vezes é preciso dois asserts: `size()` igual a 1 prova que veio **só** uma sala; `get(0).getName()` prova que é a certa.
 - Teste sem `assert` também vale: `allowsSameAuditoriumNameInDifferentCinemas` passa se nenhuma exceção acontecer.
 - No teste, o objeto que não é o foco pode ser criado direto (`new Cinema(...)`), sem passar pelo Service dele.
+
+---
+
+## 13. Ticket 04: Filme
+
+Neste ticket o código foi escrito pelo Claude, a pedido meu, porque é o mesmo molde do Usuário e do Cinema. O que apareceu de novo:
+
+### Transformar texto em número
+
+```java
+int year = Integer.parseInt(yearText);
+```
+
+O `nextLine()` sempre devolve texto. O `Integer.parseInt` transforma `"2021"` em `2021`. Se a pessoa digitar `"abc"`, ele lança `NumberFormatException`.
+
+### Dois `catch` e a ordem deles
+
+```java
+try {
+    int year = Integer.parseInt(yearText);
+    movieService.register(title, year);
+} catch (NumberFormatException e) {
+    System.out.println("O ano precisa ser um número, como 2021.");
+} catch (IllegalArgumentException e) {
+    System.out.println(e.getMessage());
+}
+```
+
+O `NumberFormatException` é um tipo **especial** de `IllegalArgumentException` (ele herda dela). O Java testa os `catch` de cima para baixo e usa o primeiro que serve. Por isso o mais específico vem primeiro: se o `IllegalArgumentException` viesse antes, ele pegaria os dois erros, e a mensagem do ano em letras sairia em inglês ("For input string: abc").
+
+### Constante: `static final`
+
+```java
+private static final int FIRST_MOVIE_YEAR = 1888;
+```
+
+- `final`: o valor nunca muda.
+- `static`: pertence à classe, não a cada objeto; existe uma só.
+- Nome em MAIÚSCULAS com `_`: é o costume do Java para constantes.
+
+Dar nome ao número explica o que ele é. Um `1888` solto no `if` obriga quem lê a adivinhar.
+
+### Ano atual
+
+`Year.now().getValue()` (de `java.time.Year`) devolve o ano de hoje como `int`. Assim a regra "não pode ser no futuro" continua certa no ano que vem, sem mexer no código.
+
+### Comparar duas coisas ao mesmo tempo
+
+```java
+if (movie.getTitle().equalsIgnoreCase(title) && movie.getYear() == year)
+```
+
+Filme repetido é **título e ano** iguais. Para `int`, o `==` compara o valor (números não são objetos, então não existe o problema de endereço).
