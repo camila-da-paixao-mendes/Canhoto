@@ -1,5 +1,6 @@
 package br.com.camila.canhoto;
 
+import br.com.camila.canhoto.model.Auditorium;
 import br.com.camila.canhoto.model.AuditoriumType;
 import br.com.camila.canhoto.model.Cinema;
 import br.com.camila.canhoto.repository.InMemoryAuditoriumRepository;
@@ -46,7 +47,7 @@ public class Main {
 
         while (running) {
             System.out.println("=== Canhoto ===");
-            System.out.println("Digite uma opção para prosseguir: \n [1] Cadastrar Usuário \n [0] Sair");
+            System.out.println("Digite uma opção para prosseguir: \n [1] Cadastrar Usuário \n [2] Listar cinemas \n [0] Sair");
             String option = input.nextLine().trim();
 
             switch (option) {
@@ -61,6 +62,14 @@ public class Main {
                         System.out.println("Usuário cadastrado!");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
+                    }
+                }
+                case "2" -> {
+                    for (Cinema cinema : cinemaService.listAll()) {
+                        System.out.println(cinema.getName() + " (" + cinema.getCity() + ")");
+                        for (Auditorium auditorium : auditoriumService.listByCinema(cinema)) {
+                            System.out.println("- " + auditorium.getName() + ": " + (auditorium.getTypes().isEmpty() ? "Comum" : auditorium.getTypes()));
+                        }
                     }
                 }
                 default -> {

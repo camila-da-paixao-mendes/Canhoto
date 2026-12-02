@@ -8,13 +8,13 @@ Decisão (01/12/2026): não há opção de cadastrar Cinema ou Sala no menu, por
 
 **Blocked by:** 01 (Preparar o projeto)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Cinema guarda nome, endereço, cidade, latitude e longitude
-- [ ] Nome de Cinema não pode ficar vazio nem repetir (ignorando maiúsculas e espaços)
-- [ ] Uma Sala pertence a exatamente um Cinema; um Cinema tem várias Salas
-- [ ] Nome de Sala não pode ficar vazio nem repetir dentro do mesmo Cinema (pode repetir em Cinemas diferentes)
-- [ ] Tipo de sala é uma lista fixa (ex.: IMAX, XD, VIP), sem 3D; uma Sala pode ter vários ou nenhum (nenhum = comum)
-- [ ] Alguns Cinemas do Rio, com Salas, são cadastrados pelo Serviço ao abrir o programa
-- [ ] Pelo menu, listar Cinemas mostra as Salas e os Tipos de cada uma
-- [ ] Testes pelo Serviço cobrem cadastrar Cinema, Sala, Tipos, as regras e listar
+- [x] Cinema guarda nome, endereço, cidade, latitude e longitude
+- [x] Nome de Cinema não pode ficar vazio nem repetir (ignorando maiúsculas e espaços)
+- [x] Uma Sala pertence a exatamente um Cinema; um Cinema tem várias Salas
+- [x] Nome de Sala não pode ficar vazio nem repetir dentro do mesmo Cinema (pode repetir em Cinemas diferentes)
+- [x] Tipo de sala é uma lista fixa (ex.: IMAX, XD, VIP), sem 3D; uma Sala pode ter vários ou nenhum (nenhum = comum)
+- [x] Alguns Cinemas do Rio, com Salas, são cadastrados pelo Serviço ao abrir o programa
+- [x] Pelo menu, listar Cinemas mostra as Salas e os Tipos de cada uma
+- [x] Testes pelo Serviço cobrem cadastrar Cinema, Sala, Tipos, as regras e listar

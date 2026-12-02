@@ -65,8 +65,8 @@ O núcleo não depende de banco nem de framework, então trocar a forma de guard
 Requisitos: **JDK 21** e **Maven** (o IntelliJ já traz o Maven).
 
 ```bash
-git clone https://github.com/camila-da-paixao-mendes/DiarioSessoes.git
-cd DiarioSessoes
+git clone https://github.com/camila-da-paixao-mendes/Canhoto.git
+cd Canhoto
 mvn test
 ```
 

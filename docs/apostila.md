@@ -371,3 +371,76 @@ Por que esses nomes:
 - Os textos que aparecem na tela continuam em português. No futuro, eles saem do código para arquivos de tradução, e a pessoa escolhe o idioma.
 
 Para renomear no IntelliJ sem quebrar nada: clicar no nome e apertar **Shift + F6**. Ele troca em todos os arquivos de uma vez. Depois, rodar os testes: se continuam verdes, a troca não quebrou nada.
+
+---
+
+## 12. Ticket 03: Cinema com Salas
+
+### `enum`: lista fixa de valores
+
+```java
+public enum AuditoriumType { IMAX, XD, VIP, FOUR_DX }
+```
+
+Um `enum` é um tipo que só aceita os valores da lista. Não dá para escrever `"imax"` ou `"Imax"` errado: ou é `AuditoriumType.IMAX`, ou não compila. Nome de valor não pode começar com número, por isso `FOUR_DX` e não *4DX*.
+
+### `Set`: coleção sem repetição
+
+- `Set.of(AuditoriumType.IMAX, AuditoriumType.VIP)` cria um Set com esses valores. `Set.of()` cria um Set vazio (sala comum).
+- Um `Set` não guarda o mesmo valor duas vezes e não tem ordem. Serve para os tipos da sala: XD duas vezes não faz sentido.
+- `Set.copyOf(types)` no construtor da `Auditorium` guarda uma cópia que não pode ser alterada, igual ao `List.copyOf` do repositório.
+- `isEmpty()` devolve `true` quando não tem nada dentro.
+
+### Variável de objeto guarda o endereço
+
+`Cinema saoLuiz = new Cinema(...)`: o `new` cria o cinema na memória e a variável guarda **onde** ele está, não uma cópia. Quando a lista do repositório recebe esse cinema, ela guarda o mesmo endereço. Por isso o `listByCinema` compara com `==`: a pergunta é "é o mesmo cinema?".
+
+### Método que devolve o que criou
+
+```java
+public Cinema register(...) {
+    Cinema cinema = new Cinema(...);
+    repository.save(cinema);
+    return cinema;
+}
+```
+
+Com `void`, quem chama fica sem o objeto. Devolvendo o cinema, dá para guardar numa variável e cadastrar as salas dele logo em seguida. Quem não precisa do retorno simplesmente ignora.
+
+### Filtrar uma lista
+
+```java
+List<Auditorium> byCinema = new ArrayList<>();   // antes do for: uma lista só
+for (Auditorium auditorium : listAll()) {
+    if (auditorium.getCinema() == cinema) {
+        byCinema.add(auditorium);
+    }
+}
+return byCinema;                                 // depois do for
+```
+
+Erro que cometi: criar a lista **dentro** do `for`. Assim cada volta cria uma lista nova e vazia, e nada se acumula.
+
+### Não guardar a lista num atributo
+
+Chamar `listAll()` dentro de cada método garante a lista atual. Se ela fosse um atributo, seria lida uma vez e ficaria velha.
+
+### Método `static` no `Main`
+
+O `seedCinemas` é `static` porque é chamado de dentro do `main`, que é `static`. Ele recebe os Services pelos parênteses porque eles foram criados dentro do `main` e só existem lá. Dados iniciais (*seed*) não têm try/catch: se derem erro, é engano no código, e o programa parar mostra na hora.
+
+### Operador ternário
+
+```java
+auditorium.getTypes().isEmpty() ? "Comum" : auditorium.getTypes()
+```
+
+`condição ? valorSeSim : valorSeNão` é um `if/else` que devolve um valor. Bom para escolher entre dois valores numa linha. Para coisas maiores, `if/else` normal fica mais fácil de ler.
+
+### Testes
+
+- Um teste, um comportamento. O nome diz qual: `rejectsDuplicateAuditoriumNameInSameCinema`.
+- Comparar o que tem o mesmo tipo: `assertEquals(1, lista.size())`, e não `assertEquals(1, lista)`.
+- Às vezes é preciso dois asserts: `size()` igual a 1 prova que veio **só** uma sala; `get(0).getName()` prova que é a certa.
+- Teste sem `assert` também vale: `allowsSameAuditoriumNameInDifferentCinemas` passa se nenhuma exceção acontecer.
+- No teste, o objeto que não é o foco pode ser criado direto (`new Cinema(...)`), sem passar pelo Service dele.

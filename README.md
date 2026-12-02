@@ -66,8 +66,8 @@ Planning documents are in Portuguese:
 Requirements: **JDK 21** and **Maven** (IntelliJ ships with Maven).
 
 ```bash
-git clone https://github.com/camila-da-paixao-mendes/DiarioSessoes.git
-cd DiarioSessoes
+git clone https://github.com/camila-da-paixao-mendes/Canhoto.git
+cd Canhoto
 mvn test
 ```
 
