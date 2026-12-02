@@ -12,7 +12,7 @@ public class CinemaService {
         this.repository = repository;
     }
 
-    public void register(String name, String address, String city, double latitude, double longitude) {
+    public Cinema register(String name, String address, String city, double latitude, double longitude) {
         List<Cinema> cinemas = listAll();
         name = name.trim();
         if (name.isBlank()) {
@@ -27,6 +27,7 @@ public class CinemaService {
 
         Cinema cinema = new Cinema(name, address, city, latitude, longitude);
         repository.save(cinema);
+        return cinema;
     }
 
     public List<Cinema> listAll() {
