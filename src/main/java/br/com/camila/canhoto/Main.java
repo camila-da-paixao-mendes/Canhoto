@@ -1,15 +1,48 @@
 package br.com.camila.canhoto;
 
+import br.com.camila.canhoto.model.AuditoriumType;
+import br.com.camila.canhoto.model.Cinema;
+import br.com.camila.canhoto.repository.InMemoryAuditoriumRepository;
+import br.com.camila.canhoto.repository.InMemoryCinemaRepository;
 import br.com.camila.canhoto.repository.InMemoryUserRepository;
+import br.com.camila.canhoto.service.AuditoriumService;
+import br.com.camila.canhoto.service.CinemaService;
 import br.com.camila.canhoto.service.UserService;
 
 import java.util.Scanner;
+import java.util.Set;
 
 public class Main {
+    private static void seedCinemas(CinemaService cinemaService, AuditoriumService auditoriumService) {
+        Cinema cinemateca = cinemaService.register("Cinemateca do MAM", "Av. Infante Dom Henrique, 85", "Rio de Janeiro", -22.9137, -43.1715);
+        auditoriumService.register("Auditório Cosme Alves Netto", cinemateca, Set.of());
+
+        Cinema cinesystem = cinemaService.register("Cinesystem Botafogo", "Praia de Botafogo, 316", "Rio de Janeiro", -22.9475, -43.1830);
+        auditoriumService.register("Sala 1", cinesystem, Set.of());
+        auditoriumService.register("Sala 2", cinesystem, Set.of());
+        auditoriumService.register("Sala 3", cinesystem, Set.of());
+        auditoriumService.register("Sala 4", cinesystem, Set.of());
+        auditoriumService.register("Sala 5", cinesystem, Set.of());
+        auditoriumService.register("Sala 6", cinesystem, Set.of());
+
+        Cinema plaza = cinemaService.register("Cinemark Plaza Shopping Niterói", "Rua Quinze de Novembro, 8", "Niterói", -22.8955, -43.1240);
+        auditoriumService.register("Sala 1", plaza, Set.of());
+        auditoriumService.register("Sala 2", plaza, Set.of());
+        auditoriumService.register("Sala 3", plaza, Set.of());
+        auditoriumService.register("Sala 4", plaza, Set.of());
+        auditoriumService.register("Sala 5", plaza, Set.of(AuditoriumType.XD));
+        auditoriumService.register("Sala 6", plaza, Set.of());
+        auditoriumService.register("Sala 7", plaza, Set.of());
+        auditoriumService.register("Sala 8", plaza, Set.of());
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         boolean running = true;
         UserService userService = new UserService(new InMemoryUserRepository());
+        CinemaService cinemaService = new CinemaService(new InMemoryCinemaRepository());
+        AuditoriumService auditoriumService = new AuditoriumService(new InMemoryAuditoriumRepository());
+        seedCinemas(cinemaService, auditoriumService);
 
         while (running) {
             System.out.println("=== Canhoto ===");
