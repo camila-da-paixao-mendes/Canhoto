@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Year;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 class MovieServiceTest {
 
@@ -63,5 +62,23 @@ class MovieServiceTest {
         int nextYear = Year.now().getValue() + 1;
 
         assertThrows(IllegalArgumentException.class, () -> service.register("Duna", nextYear));
+    }
+
+    @Test
+    void findOrRegisterReturnsExistingMovie() {
+        MovieService service = new MovieService(new InMemoryMovieRepository());
+        Movie duna = service.register("Duna", 2021);
+
+        Movie found = service.findOrRegister("duna", 2021);
+
+        assertSame(duna, found);
+        assertEquals(1, service.listAll().size());
+
+    }
+
+    @Test
+    void findOrRegisterCreatesMovieWhenMissing() {
+        MovieService service = new MovieService(new InMemoryMovieRepository());
+        service.findOrRegister()
     }
 }
