@@ -1,0 +1,138 @@
+package br.com.camila.canhoto.service;
+
+import br.com.camila.canhoto.model.*;
+import br.com.camila.canhoto.repository.InMemoryEntryRepository;
+import br.com.camila.canhoto.repository.InMemoryScreeningRepository;
+import org.junit.jupiter.api.Test;
+
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+public class EntryServiceTest {
+
+    @Test
+    void registersEntry() {
+        User user = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        entryService.register(user, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "");
+
+        List<Entry> entries = entryService.listAllEntries();
+
+        assertEquals(1, entries.size());
+
+    }
+
+    @Test
+    void twoUsersInSameAuditoriumAndTimeShareTheScreening() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        User pedro = new User("pedro");
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+
+        entryService.register(camila, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "");
+        entryService.register(pedro, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "");
+
+        List<Screening> screenings = entryService.listAllScreenings();
+
+        assertEquals(1, screenings.size());
+
+    }
+
+    @Test
+    void rejectsScreeningInTheFuture() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        assertThrows(IllegalArgumentException.class, () -> entryService.register(camila, auditorium, movie, LocalDateTime.now().plusDays(1), ""));
+    }
+
+    @Test
+    void rejectsSameAuditoriumAndTimeWithAnotherMovie() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium cosmeVelho = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie cerrarLosOjos = new Movie("Cerrar los Ojos", 2023);
+
+        User pedro = new User("pedro");
+        Movie minhaMaeEUmaPeca = new Movie("Minha mae é uma peça", 2010);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), "");
+
+
+        assertThrows(IllegalArgumentException.class, ()-> entryService.register(pedro, cosmeVelho, minhaMaeEUmaPeca, LocalDateTime.of(2026, 11, 30, 19, 30), ""));
+
+    }
+
+    @Test
+    void rejectsSecondEntryOfSameUserInSameScreening() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium cosmeVelho = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie cerrarLosOjos = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), "");
+
+        assertThrows(IllegalArgumentException.class, () -> entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), ""));
+
+    }
+
+    @Test
+    void allowsEntryWithoutSeat() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium cosmeVelho = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie cerrarLosOjos = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), null);
+
+        List<Entry> entries = entryService.listAllEntries();
+        assertEquals(1, entries.size());
+        assertNull(entries.get(0).getSeat());
+
+
+
+    }
+
+    @Test
+    void  allowsSameUserInDifferentScreenings(){
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium cosmeVelho = new Auditorium("sala cosme velho", cinemateca,Set.of());
+        Movie cerrarLosOjos = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), null);
+
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 22, 30), null);
+
+        assertEquals(2, entryService.listAllEntries().size());
+
+
+
+
+    }
+
+}
