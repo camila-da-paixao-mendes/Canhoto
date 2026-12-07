@@ -73,12 +73,16 @@ class MovieServiceTest {
 
         assertSame(duna, found);
         assertEquals(1, service.listAll().size());
-
     }
 
     @Test
     void findOrRegisterCreatesMovieWhenMissing() {
         MovieService service = new MovieService(new InMemoryMovieRepository());
-        service.findOrRegister()
+
+        Movie movie = service.findOrRegister("Duna", 2021);
+
+        assertEquals("Duna", movie.getTitle());
+        assertEquals(2021, movie.getYear());
+        assertEquals(1, service.listAll().size());
     }
 }
