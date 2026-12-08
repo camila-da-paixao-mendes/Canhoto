@@ -23,6 +23,10 @@ public class AuditoriumService {
             throw new IllegalArgumentException("O nome não pode ficar vazio");
         }
 
+        if(cinema == null) {
+            throw new IllegalArgumentException("A sala precisa de um cinema");
+        }
+
         for (Auditorium auditorium : auditoriums) {
             if (auditorium.getName().equalsIgnoreCase(name) && auditorium.getCinema().equals(cinema)) {
                 throw new IllegalArgumentException("Já existe uma sala com esse nome nesse Cinema");

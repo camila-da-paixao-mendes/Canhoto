@@ -1,12 +1,16 @@
 package br.com.camila.canhoto.service;
 
-
-import br.com.camila.canhoto.model.*;
+import br.com.camila.canhoto.model.Auditorium;
+import br.com.camila.canhoto.model.Entry;
+import br.com.camila.canhoto.model.Movie;
+import br.com.camila.canhoto.model.Screening;
+import br.com.camila.canhoto.model.User;
 import br.com.camila.canhoto.repository.EntryRepository;
 import br.com.camila.canhoto.repository.ScreeningRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public class EntryService {
     private final EntryRepository entryRepository;
@@ -22,30 +26,25 @@ public class EntryService {
             throw new IllegalArgumentException("Digite uma data válida, a sessão não pode ser no futuro");
         }
 
-
-        Screening screening = null;                      // ainda não achou nenhuma
-        for (Screening existing : screeningRepository.findAll()) {
-            if (existing.getAuditorium() == auditorium && existing.getStartTime().equals(startTime)) { //se achar uma sessao dentro do looping do for each que usa a lista de todas as sessoes, que tem o mesmo auditorio e hora de inicio da sessao que est'a sendo registrada ele:
-
-                if (existing.getMovie() != movie) {
-                    throw new IllegalArgumentException("Nessa sala e horário já existe uma sessão de " + existing.getMovie().getTitle() + ".");
-                }
-
-                screening = existing;                    // se achou: usa essa (screening recebe a sessao que ja existe para prevenir que seja duplicada
+        Screening screening;
+        Optional<Screening> existing = screeningRepository.findByAuditoriumAndStartTime(auditorium, startTime);
+        if (existing.isPresent()) {
+            screening = existing.get();
+            if (screening.getMovie() != movie) {
+                throw new IllegalArgumentException("Nessa sala e horário já existe uma sessão de " + screening.getMovie().getTitle() + ".");
             }
-        }
-        if (screening == null) {                         // não achou nenhuma
+        } else {
             screening = new Screening(auditorium, movie, startTime);
             screeningRepository.save(screening);
         }
 
-        for (Entry entry: entryRepository.findAll()) {
-            if (entry.getUser() == user && entry.getScreening() == screening) {
-                throw new IllegalArgumentException("Esse usuário já cadastrou essa sessão");
-            }
+        if (entryRepository.existsByUserAndScreening(user, screening)) {
+            throw new IllegalArgumentException("Esse usuário já cadastrou essa sessão");
         }
 
-
+        if (seat != null && seat.isBlank()) {
+            seat = null;
+        }
 
         Entry entry = new Entry(user, screening, seat);
         entryRepository.save(entry);
@@ -59,6 +58,4 @@ public class EntryService {
     public List<Screening> listAllScreenings() {
         return screeningRepository.findAll();
     }
-
-
 }

@@ -1,8 +1,21 @@
 package br.com.camila.canhoto;
 
-import br.com.camila.canhoto.model.*;
-import br.com.camila.canhoto.repository.*;
-import br.com.camila.canhoto.service.*;
+import br.com.camila.canhoto.model.Auditorium;
+import br.com.camila.canhoto.model.AuditoriumType;
+import br.com.camila.canhoto.model.Cinema;
+import br.com.camila.canhoto.model.Movie;
+import br.com.camila.canhoto.model.User;
+import br.com.camila.canhoto.repository.InMemoryAuditoriumRepository;
+import br.com.camila.canhoto.repository.InMemoryCinemaRepository;
+import br.com.camila.canhoto.repository.InMemoryEntryRepository;
+import br.com.camila.canhoto.repository.InMemoryMovieRepository;
+import br.com.camila.canhoto.repository.InMemoryScreeningRepository;
+import br.com.camila.canhoto.repository.InMemoryUserRepository;
+import br.com.camila.canhoto.service.AuditoriumService;
+import br.com.camila.canhoto.service.CinemaService;
+import br.com.camila.canhoto.service.EntryService;
+import br.com.camila.canhoto.service.MovieService;
+import br.com.camila.canhoto.service.UserService;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -10,7 +23,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
-
+import java.util.stream.Collectors;
 
 public class Main {
     private static void seedCinemas(CinemaService cinemaService, AuditoriumService auditoriumService) {
@@ -36,14 +49,25 @@ public class Main {
         auditoriumService.register("Sala 8", plaza, Set.of());
     }
 
+    private static String describeTypes(Auditorium auditorium) {
+        if (auditorium.getTypes().isEmpty()) {
+            return "Comum";
+        }
+        return auditorium.getTypes().stream()
+                .sorted()
+                .map(AuditoriumType::getLabel)
+                .collect(Collectors.joining(", "));
+    }
+
     private static int readChoice(Scanner input, int max) {
-        while(true) {
+        while (true) {
             try {
                 int choice = Integer.parseInt(input.nextLine().trim());
                 if (choice >= 1 && choice <= max) {
                     return choice;
                 }
             } catch (NumberFormatException e) {
+                // not a number: falls through to the warning below
             }
             System.out.println("Opção inválida, digite de novo");
         }
@@ -82,7 +106,7 @@ public class Main {
                     for (Cinema cinema : cinemaService.listAll()) {
                         System.out.println(cinema.getName() + " (" + cinema.getCity() + ")");
                         for (Auditorium auditorium : auditoriumService.listByCinema(cinema)) {
-                            System.out.println("- " + auditorium.getName() + ": " + (auditorium.getTypes().isEmpty() ? "Comum" : auditorium.getTypes()));
+                            System.out.println("- " + auditorium.getName() + ": " + describeTypes(auditorium));
                         }
                     }
                 }
@@ -100,10 +124,8 @@ public class Main {
                             System.out.println((i + 1) + " - " + users.get(i).getName());
                         }
 
-
                         int choice = readChoice(input, users.size());
                         User user = users.get(choice - 1);
-
 
                         List<Cinema> cinemas = cinemaService.listAll();
                         System.out.println("Qual cinema?");
@@ -114,8 +136,6 @@ public class Main {
 
                         choice = readChoice(input, cinemas.size());
                         Cinema cinema = cinemas.get(choice - 1);
-
-
 
                         List<Auditorium> auditoriums = auditoriumService.listByCinema(cinema);
                         Auditorium auditorium;
@@ -130,7 +150,6 @@ public class Main {
 
                             choice = readChoice(input, auditoriums.size());
                             auditorium = auditoriums.get(choice - 1);
-
                         }
 
                         System.out.println("Qual filme?");
@@ -141,12 +160,11 @@ public class Main {
                             try {
                                 System.out.print("Digite o ano do filme: ");
                                 year = Integer.parseInt(input.nextLine().trim());
-                                break; // Sai do loop apenas se a conversão funcionar
+                                break;
                             } catch (NumberFormatException e) {
                                 System.out.println("Ano inválido. Por favor, digite apenas números.");
                             }
                         }
-
 
                         Movie movie = movieService.findOrRegister(movieTitle, year);
 
@@ -156,25 +174,15 @@ public class Main {
 
                         System.out.println("Qual o assento? (Enter para pular)");
                         String seat = input.nextLine().trim();
-                        if (seat.isBlank()) {
-                            seat = null;
-                        }
+                        
 
                         entryService.register(user, auditorium, movie, startTime, seat);
                         System.out.println("Sessão registrada");
-
-
-
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     } catch (DateTimeParseException e) {
                         System.out.println("Use o formato dd/MM/aaaa HH:mm");
                     }
-
-
-
-
-
                 }
                 default -> {
                     System.out.println("Opção inválida");

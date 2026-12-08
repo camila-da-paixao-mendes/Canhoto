@@ -33,6 +33,16 @@ class CinemaServiceTest {
     }
 
     @Test
+    void rejectsDuplicateCinemaNameIgnoringSpaces() {
+        CinemaService service = new CinemaService(new InMemoryCinemaRepository());
+
+        service.register("Cinemateca do MAM", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+
+        assertThrows(IllegalArgumentException.class, () -> service.register("cinemateca do mam  ", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171));
+        assertEquals(1, service.listAll().size());
+    }
+
+    @Test
     void rejectsBlankCinemaName() {
         CinemaService service = new CinemaService(new InMemoryCinemaRepository());
 

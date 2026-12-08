@@ -12,7 +12,7 @@ Nesta etapa o problema é menor: provar que as regras do app funcionam, em Java 
 
 ## Solution
 
-Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas com suas Salas e Tipos de sala, cadastra Filmes, faz Registros de Sessões e vê o histórico e as estatísticas. Os dados ficam em memória e se perdem ao fechar o programa; alguns Cinemas do Rio já vêm cadastrados no código.
+Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas com suas Salas e Tipos de sala, cadastra Filmes, faz Registros de Sessões e vê o histórico e as estatísticas. Os dados ficam em memória e se perdem ao fechar o programa; alguns Cinemas do Rio e de Niterói já vêm cadastrados no código.
 
 ## User Stories
 
@@ -23,7 +23,7 @@ Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas
 5. Como usuária, quero marcar zero, um ou mais Tipos de sala (IMAX, XD, VIP...) numa Sala, para saber que tipo de experiência ela oferece.
 6. Como usuária, quero escolher o Tipo de sala de uma lista fixa, para que "IMAX" não apareça escrito de três jeitos diferentes.
 7. Como usuária, quero ver a lista de Cinemas cadastrados e as Salas de cada um, para escolher onde registrar.
-8. Como usuária, quero que o programa já abra com alguns Cinemas do Rio cadastrados, para testar sem digitar tudo de novo toda vez.
+8. Como usuária, quero que o programa já abra com alguns Cinemas do Rio e de Niterói cadastrados, para testar sem digitar tudo de novo toda vez.
 9. Como usuária, quero cadastrar um Filme com título e ano, para diferenciar filmes com o mesmo nome.
 10. Como usuária, quero fazer um Registro informando Sala, Filme e data e hora de início, para guardar que fui àquela Sessão.
 11. Como usuária, quero que, ao registrar, o app use a Sessão que já existe naquela Sala e horário (se alguém já registrou), para que eu e meu amigo fiquemos na mesma Sessão.
@@ -54,7 +54,7 @@ Um programa em Java que roda no terminal. Pelo menu, o Usuário cadastra Cinemas
 - **Nota**: de 0,5 a 5 em passos de 0,5; opcional. A representação no Java deve evitar erro de arredondamento.
 - **Nota da sala**: sempre calculada a partir dos Registros, nunca guardada.
 - **Repositórios**: uma interface por agregado (ex.: Cinemas, Filmes, Sessões, Registros, Usuários), com implementação em memória nesta etapa.
-- **Dados iniciais**: alguns Cinemas do Rio com Salas, carregados ao iniciar.
+- **Dados iniciais**: alguns Cinemas do Rio e de Niterói com Salas, carregados ao iniciar.
 - **Erros de regra** (nome repetido, Sessão no futuro, Registro duplicado, Nota inválida) são avisados ao Usuário com mensagem clara, sem derrubar o programa.
 
 ## Testing Decisions

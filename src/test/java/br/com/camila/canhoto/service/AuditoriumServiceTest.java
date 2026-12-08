@@ -1,6 +1,7 @@
 package br.com.camila.canhoto.service;
 
 import br.com.camila.canhoto.model.Auditorium;
+import br.com.camila.canhoto.model.AuditoriumType;
 import br.com.camila.canhoto.model.Cinema;
 import br.com.camila.canhoto.repository.InMemoryAuditoriumRepository;
 import org.junit.jupiter.api.Test;
@@ -66,5 +67,25 @@ class AuditoriumServiceTest {
         Cinema saoLuiz = new Cinema("Kinoplex São Luís", "Rua do Catete, 307", "Rio de Janeiro", -22.9265, -43.1765);
 
         assertThrows(IllegalArgumentException.class, () -> service.register("", saoLuiz, Set.of()));
+    }
+
+    @Test
+    void registersAuditoriumWithTypes() {
+        AuditoriumService service = new AuditoriumService(new InMemoryAuditoriumRepository());
+        Cinema saoLuiz = new Cinema("Kinoplex São Luís", "Rua do Catete, 307", "Rio de Janeiro", -22.9265, -43.1765);
+
+        service.register("Sala 1", saoLuiz, Set.of(AuditoriumType.VIP, AuditoriumType.XD));
+
+        List<Auditorium> auditoriumsSaoLuiz = service.listByCinema(saoLuiz);
+        assertEquals((Set.of(AuditoriumType.XD, AuditoriumType.VIP)), auditoriumsSaoLuiz.get(0).getTypes());
+
+    }
+
+    @Test
+    void rejectsAuditoriumWithoutCinema() {
+        AuditoriumService service = new AuditoriumService(new InMemoryAuditoriumRepository());
+
+
+        assertThrows(IllegalArgumentException.class, () -> service.register("Sala 1",null,Set.of()));
     }
 }

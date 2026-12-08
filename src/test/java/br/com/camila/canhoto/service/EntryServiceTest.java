@@ -1,19 +1,24 @@
 package br.com.camila.canhoto.service;
 
-import br.com.camila.canhoto.model.*;
+import br.com.camila.canhoto.model.Auditorium;
+import br.com.camila.canhoto.model.Cinema;
+import br.com.camila.canhoto.model.Entry;
+import br.com.camila.canhoto.model.Movie;
+import br.com.camila.canhoto.model.Screening;
+import br.com.camila.canhoto.model.User;
 import br.com.camila.canhoto.repository.InMemoryEntryRepository;
 import br.com.camila.canhoto.repository.InMemoryScreeningRepository;
 import org.junit.jupiter.api.Test;
-
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-
-public class EntryServiceTest {
+class EntryServiceTest {
 
     @Test
     void registersEntry() {
@@ -42,7 +47,6 @@ public class EntryServiceTest {
         User pedro = new User("pedro");
 
         EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
-
 
         entryService.register(camila, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "");
         entryService.register(pedro, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "");
@@ -79,7 +83,6 @@ public class EntryServiceTest {
 
         entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), "");
 
-
         assertThrows(IllegalArgumentException.class, ()-> entryService.register(pedro, cosmeVelho, minhaMaeEUmaPeca, LocalDateTime.of(2026, 11, 30, 19, 30), ""));
 
     }
@@ -112,8 +115,19 @@ public class EntryServiceTest {
         assertEquals(1, entries.size());
         assertNull(entries.get(0).getSeat());
 
+    }
 
+    @Test
+    void treatsBlankSeatAsNoSeat() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium cosmeVelho = new Auditorium("sala cosme velho", cinemateca, Set.of());
+        Movie cerrarLosOjos = new Movie("Cerrar los Ojos", 2023);
 
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+        entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 19, 30), "   ");
+
+        assertNull(entryService.listAllEntries().get(0).getSeat());
     }
 
     @Test
@@ -129,9 +143,6 @@ public class EntryServiceTest {
         entryService.register(camila, cosmeVelho, cerrarLosOjos, LocalDateTime.of(2026, 11, 30, 22, 30), null);
 
         assertEquals(2, entryService.listAllEntries().size());
-
-
-
 
     }
 
