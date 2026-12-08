@@ -497,3 +497,73 @@ if (movie.getTitle().equalsIgnoreCase(title) && movie.getYear() == year)
 ```
 
 Filme repetido é **título e ano** iguais. Para `int`, o `==` compara o valor (números não são objetos, então não existe o problema de endereço).
+
+## 14. Ticket 05: Registrar uma Sessão
+
+Eu escrevi o `EntryService` com /tdd e o menu `[3]`. O Claude fez a troca para buscas no repositório e me explicou linha por linha. O que apareceu de novo:
+
+### Sessão compartilhada: procurar antes de criar
+
+```java
+Screening screening;
+Optional<Screening> existing = screeningRepository.findByAuditoriumAndStartTime(auditorium, startTime);
+if (existing.isPresent()) {
+    screening = existing.get();
+    if (screening.getMovie() != movie) {
+        throw new IllegalArgumentException("Nessa sala e horário já existe uma sessão de " + screening.getMovie().getTitle() + ".");
+    }
+} else {
+    screening = new Screening(auditorium, movie, startTime);
+    screeningRepository.save(screening);
+}
+```
+
+- A Sessão é identificada por **Sala + data e hora** (ADR 0001). Se já existe, o Registro entra nela; se não, ela é criada e salva.
+- `Screening screening;` sem valor: o compilador garante que os dois caminhos do `if/else` dão um valor antes de ela ser usada.
+- `get()` só depois de `isPresent()`: num `Optional` vazio, `get()` lança `NoSuchElementException`.
+- O objeto `Screening` nasce **dentro do Service**, quando o `Main` chama `entryService.register(...)`. O `Main` só junta o que foi digitado.
+
+### Buscas ficam no repositório (para escalar)
+
+O Service não percorre `findAll()`. Ele pede ao repositório o que precisa:
+
+- `MovieRepository.findByTitleAndYear` → `Optional<Movie>`
+- `ScreeningRepository.findByAuditoriumAndStartTime` → `Optional<Screening>`
+- `EntryRepository.existsByUserAndScreening` → `boolean` (só preciso saber **se** existe)
+
+Hoje o repositório em memória percorre a lista. Na etapa 2, o do banco faz uma consulta com índice, e o Service não muda.
+
+### Achar ou cadastrar: `findOrRegister`
+
+Ao registrar, a pessoa digita título e ano. Se o Filme já existe, ele é reaproveitado; se não, é cadastrado ali mesmo, com as mesmas regras do `register`.
+
+### Data e hora: `LocalDateTime`
+
+```java
+LocalDateTime startTime = LocalDateTime.parse(text, DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+```
+
+- `MM` maiúsculo é mês, `mm` minúsculo é minuto, `HH` é hora de 0 a 23.
+- Texto fora do formato lança `DateTimeParseException` (não é `IllegalArgumentException`, precisa de `catch` próprio).
+- `startTime.isAfter(LocalDateTime.now())` recusa sessão no futuro.
+
+### Ler escolhas no terminal sem quebrar
+
+- `nextInt()` deixa o Enter guardado no `Scanner`, e o próximo `nextLine()` lê vazio. Por isso uso sempre `nextLine().trim()` + `Integer.parseInt`.
+- `readChoice(input, max)` repete a pergunta até vir um número entre 1 e `max`. O aviso fica **depois** do `try/catch`, para aparecer tanto com letra quanto com número fora da lista.
+- `break` sai do laço ou `switch` **mais próximo**: dentro do `while` do ano, sai só do `while`; num `case`, sai do `switch` e volta ao menu.
+- Assento vazio vira `null` **no Service** (`seat != null && seat.isBlank()`: o teste de `null` vem primeiro, senão `isBlank()` dá `NullPointerException`). Regra no Service vale para qualquer tela.
+
+### Enum com texto de exibição
+
+```java
+FOUR_DX("4DX");
+private final String label;
+AuditoriumType(String label) { this.label = label; }
+```
+
+Cada valor do enum chama o construtor com o seu texto. O menu mostra `getLabel()` em vez do nome Java.
+
+### Revisão no fim do ticket
+
+O /code-review olha dois lados separados: **Padrões** (o código segue as regras do projeto?) e **Spec** (faz o que o ticket pede?).

@@ -10,13 +10,13 @@ Ideia opcional (02/12/2026): se o Cinema tem uma Sala só, o programa escolhe es
 
 **Blocked by:** 02 (Cadastrar Usuário), 03 (Cadastrar Cinema com Salas), 04 (Cadastrar Filme)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Data e hora usam um tipo de data e hora do Java, não texto
-- [ ] Sessão é identificada por Sala + data e hora de início; o Registro procura antes de criar
-- [ ] Dois Usuários na mesma Sala e horário ficam na mesma Sessão
-- [ ] Sessão no futuro é recusada com aviso
-- [ ] Mesma Sala e horário com outro Filme é recusado com aviso, mostrando a Sessão que já existe
-- [ ] Um Usuário não consegue ter dois Registros na mesma Sessão
-- [ ] Assento é opcional
-- [ ] Testes pelo Serviço cobrem cada regra acima
+- [x] Data e hora usam um tipo de data e hora do Java, não texto
+- [x] Sessão é identificada por Sala + data e hora de início; o Registro procura antes de criar
+- [x] Dois Usuários na mesma Sala e horário ficam na mesma Sessão
+- [x] Sessão no futuro é recusada com aviso
+- [x] Mesma Sala e horário com outro Filme é recusado com aviso, mostrando a Sessão que já existe
+- [x] Um Usuário não consegue ter dois Registros na mesma Sessão
+- [x] Assento é opcional
+- [x] Testes pelo Serviço cobrem cada regra acima
