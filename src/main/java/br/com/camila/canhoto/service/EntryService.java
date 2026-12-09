@@ -8,11 +8,16 @@ import br.com.camila.canhoto.model.User;
 import br.com.camila.canhoto.repository.EntryRepository;
 import br.com.camila.canhoto.repository.ScreeningRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public class EntryService {
+    private static final BigDecimal MIN_RATING = new BigDecimal("0.5");
+    private static final BigDecimal MAX_RATING = new BigDecimal("5");
+    private static final BigDecimal RATING_STEP = new BigDecimal("0.5");
+
     private final EntryRepository entryRepository;
     private final ScreeningRepository screeningRepository;
 
@@ -21,7 +26,9 @@ public class EntryService {
         this.screeningRepository = screeningRepository;
     }
 
-    public Entry register(User user, Auditorium auditorium, Movie movie, LocalDateTime startTime, String seat) {
+    public Entry register(User user, Auditorium auditorium, Movie movie, LocalDateTime startTime, String seat, BigDecimal rating, String comment) {
+        validateRating(rating);
+
         if (startTime.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Digite uma data válida, a sessão não pode ser no futuro");
         }
@@ -46,7 +53,11 @@ public class EntryService {
             seat = null;
         }
 
-        Entry entry = new Entry(user, screening, seat);
+        if (comment != null && comment.isBlank()) {
+            comment = null;
+        }
+
+        Entry entry = new Entry(user, screening, seat, rating, comment);
         entryRepository.save(entry);
         return entry;
     }
@@ -57,5 +68,18 @@ public class EntryService {
 
     public List<Screening> listAllScreenings() {
         return screeningRepository.findAll();
+    }
+
+
+    private void validateRating(BigDecimal rating) {
+        if (rating == null) {
+            return;
+        }
+        if (rating.compareTo(MIN_RATING) < 0 || rating.compareTo(MAX_RATING) > 0) {
+            throw new IllegalArgumentException("A nota vai de 0,5 a 5.");
+        }
+        if (rating.remainder(RATING_STEP).compareTo(BigDecimal.ZERO) != 0) {
+            throw new IllegalArgumentException("A nota vai de meia em meia estrela (ex.: 3, 3,5, 4).");
+        }
     }
 }

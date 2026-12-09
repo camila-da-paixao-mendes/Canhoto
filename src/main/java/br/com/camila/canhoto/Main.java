@@ -176,7 +176,7 @@ public class Main {
                         String seat = input.nextLine().trim();
                         
 
-                        entryService.register(user, auditorium, movie, startTime, seat);
+                        entryService.register(user, auditorium, movie, startTime, seat, null, null);
                         System.out.println("Sessão registrada");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
