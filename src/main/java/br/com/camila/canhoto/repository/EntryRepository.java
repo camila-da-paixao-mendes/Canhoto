@@ -12,6 +12,8 @@ public interface EntryRepository {
 
     boolean existsByUserAndScreening(User user, Screening screening);
 
+    List<Entry> findByUser(User user);
+
     List<Entry> findAll();
 
 }

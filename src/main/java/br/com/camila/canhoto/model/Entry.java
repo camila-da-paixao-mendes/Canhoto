@@ -5,9 +5,9 @@ import java.math.BigDecimal;
 public class Entry {
     private final User user;
     private final Screening screening;
-    private final String seat;
-    private final BigDecimal rating;
-    private final String comment;
+    private String seat;
+    private BigDecimal rating;
+    private String comment;
 
     public Entry(User user, Screening screening, String seat, BigDecimal rating, String comment) {
         this.user = user;
@@ -35,5 +35,17 @@ public class Entry {
 
     public BigDecimal getRating() {
         return rating;
+    }
+
+    public void setRating(BigDecimal rating) {
+        this.rating = rating;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public void setSeat(String seat) {
+        this.seat = seat;
     }
 }

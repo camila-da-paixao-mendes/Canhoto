@@ -226,11 +226,76 @@ class EntryServiceTest {
         EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
 
         entryService.register(camila, auditorium, movie, LocalDateTime.now(), "", new BigDecimal("0.5"), "");
-        assertEquals(null, entryService.listAllEntries().get(0).getComment());
+        assertNull(entryService.listAllEntries().get(0).getComment());
 
     }
 
+    @Test
+    void editsSeatRatingAndComment() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca, Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
 
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
 
+        Entry firstEntry = entryService.register(camila, auditorium, movie, LocalDateTime.now(), "", null, "");
 
+        entryService.edit(camila, firstEntry, "F12", new BigDecimal("3"), "mediana");
+
+        assertEquals("mediana", entryService.listAllEntries().get(0).getComment());
+        assertEquals("F12", entryService.listAllEntries().get(0).getSeat());
+        assertEquals(new BigDecimal("3"), entryService.listAllEntries().get(0).getRating());
+    }
+
+    @Test
+    void rejectsInvalidRatingOnEdit() {
+        User camila = new User("camila");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca, Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        Entry firstEntry = entryService.register(camila, auditorium, movie, LocalDateTime.now(), "", new BigDecimal("3"), "");
+
+        assertThrows(IllegalArgumentException.class, () -> entryService.edit(camila, firstEntry, "F12", new BigDecimal("5.5"), "mediana"));
+        assertEquals(new BigDecimal("3"), entryService.listAllEntries().get(0).getRating());
+        assertNull(entryService.listAllEntries().get(0).getSeat());
+
+    }
+
+    @Test
+    void rejectsEditingAnotherUsersEntry() {
+        User camila = new User("camila");
+        User pedro = new User("pedro");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca, Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        Entry firstEntry = entryService.register(camila, auditorium, movie, LocalDateTime.now(), "", null, "");
+
+        assertThrows(IllegalArgumentException.class, () -> entryService.edit(pedro, firstEntry, "F12", new BigDecimal("4"), "mediana"));
+        assertNull(entryService.listAllEntries().get(0).getSeat());
+        assertNull(entryService.listAllEntries().get(0).getRating());
+
+    }
+
+    @Test
+    void listsOnlyEntriesOfTheUser() {
+        User camila = new User("camila");
+        User pedro = new User("pedro");
+        Cinema cinemateca = new Cinema("cinemateca do mam", "Aterro do Flamengo", "Rio de Janeiro", -22.913, -43.171);
+        Auditorium auditorium = new Auditorium("sala cosme velho", cinemateca, Set.of());
+        Movie movie = new Movie("Cerrar los Ojos", 2023);
+
+        EntryService entryService = new EntryService(new InMemoryEntryRepository(), new InMemoryScreeningRepository());
+
+        Entry camilasEntry = entryService.register(camila, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "F12", null, null);
+        entryService.register(pedro, auditorium, movie, LocalDateTime.of(2026, 11, 30, 19, 30), "F13", null, null);
+
+        assertEquals(List.of(camilasEntry), entryService.listByUser(camila));
+    }
 }

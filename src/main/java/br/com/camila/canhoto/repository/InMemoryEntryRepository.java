@@ -27,6 +27,17 @@ public class InMemoryEntryRepository implements EntryRepository {
     }
 
     @Override
+    public List<Entry> findByUser(User user) {
+        List<Entry> byUser = new ArrayList<>();
+        for (Entry entry : entries) {
+            if (entry.getUser() == user) {
+                byUser.add(entry);
+            }
+        }
+        return byUser;
+    }
+
+    @Override
     public List<Entry> findAll() {
         return List.copyOf(entries);
     }

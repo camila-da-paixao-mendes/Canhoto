@@ -49,17 +49,24 @@ public class EntryService {
             throw new IllegalArgumentException("Esse usuário já cadastrou essa sessão");
         }
 
-        if (seat != null && seat.isBlank()) {
-            seat = null;
-        }
-
-        if (comment != null && comment.isBlank()) {
-            comment = null;
-        }
+        seat = blankToNull(seat);
+        comment = blankToNull(comment);
 
         Entry entry = new Entry(user, screening, seat, rating, comment);
         entryRepository.save(entry);
         return entry;
+    }
+
+    public void edit(User user, Entry entry, String seat, BigDecimal rating, String comment) {
+        if (entry.getUser() != user) {
+            throw new IllegalArgumentException("Esse registro é de outro usuário.");
+        }
+
+        validateRating(rating);
+
+        entry.setSeat(blankToNull(seat));
+        entry.setRating(rating);
+        entry.setComment(blankToNull(comment));
     }
 
     public List<Entry> listAllEntries() {
@@ -68,6 +75,10 @@ public class EntryService {
 
     public List<Screening> listAllScreenings() {
         return screeningRepository.findAll();
+    }
+
+    public List<Entry> listByUser(User user) {
+        return entryRepository.findByUser(user);
     }
 
 
@@ -81,5 +92,12 @@ public class EntryService {
         if (rating.remainder(RATING_STEP).compareTo(BigDecimal.ZERO) != 0) {
             throw new IllegalArgumentException("A nota vai de meia em meia estrela (ex.: 3, 3,5, 4).");
         }
+    }
+
+    private String blankToNull(String text) {
+        if (text != null && text.isBlank()) {
+            return null;
+        }
+        return text;
     }
 }
