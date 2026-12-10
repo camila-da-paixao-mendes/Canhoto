@@ -567,3 +567,70 @@ Cada valor do enum chama o construtor com o seu texto. O menu mostra `getLabel()
 ### Revisão no fim do ticket
 
 O /code-review olha dois lados separados: **Padrões** (o código segue as regras do projeto?) e **Spec** (faz o que o ticket pede?).
+
+## 15. Ticket 06: Nota e comentário
+
+Eu escrevi os testes e o `edit` com /tdd. O Claude me passou pronto o que era novo (`BigDecimal`, `readRating`, `describeEntry`) e corrigiu o `blankToNull` e a opção `[4]` do menu. O que apareceu de novo:
+
+### `BigDecimal`: número decimal sem erro de arredondamento
+
+O `double` guarda números em base 2, e muitas frações decimais não cabem exatas nele (`0.1 + 0.2` dá `0.30000000000000004`). O `BigDecimal` guarda o número decimal exato.
+
+- Criar **a partir de texto**: `new BigDecimal("4.5")`. Com `new BigDecimal(4.5)` ele herda a imprecisão do `double`.
+- Não usa `<`, `>` nem `%`: usa `compareTo` (negativo se menor, zero se igual, positivo se maior) e `remainder` (o resto da divisão).
+- Comparar com `compareTo(...) == 0`, não com `equals`: para o `BigDecimal`, `0.0` e `0` têm número de casas diferente, e o `equals` diz que são diferentes.
+- Nota opcional: `null` quer dizer "sem Nota", igual ao assento.
+
+```java
+private void validateRating(BigDecimal rating) {
+    if (rating == null) {
+        return;
+    }
+    if (rating.compareTo(MIN_RATING) < 0 || rating.compareTo(MAX_RATING) > 0) {
+        throw new IllegalArgumentException("A nota vai de 0,5 a 5.");
+    }
+    if (rating.remainder(RATING_STEP).compareTo(BigDecimal.ZERO) != 0) {
+        throw new IllegalArgumentException("A nota vai de meia em meia estrela (ex.: 3, 3,5, 4).");
+    }
+}
+```
+
+`4,5 / 0,5` dá 9 com resto 0; `4,3 / 0,5` dá 8 com resto 0,3. Resto diferente de zero = fora dos passos de meia estrela.
+
+### Validar antes de mudar qualquer coisa
+
+O `validateRating` é a **primeira** linha do `register`. Se ficasse depois, o `register` já teria salvo uma Sessão nova antes de recusar a Nota. No `edit`, a checagem de dono e a da Nota vêm antes dos setters: se algo der erro, o Registro fica como estava.
+
+### Campos, constantes e onde eles ficam
+
+- Todo campo e todo método fica **dentro** das chaves da classe. Fora delas, o Java 21 dá o erro "Compact source files are not supported".
+- `user` e `screening` continuam `final` (não mudam depois de criados); `seat`, `rating` e `comment` deixaram de ser `final` e ganharam setters, porque o `edit` muda os três.
+
+### Método que devolve o resultado
+
+```java
+private String blankToNull(String text) {
+    if (text != null && text.isBlank()) {
+        return null;
+    }
+    return text;
+}
+```
+
+Meu primeiro jeito era `void` e fazia `parameter = null` lá dentro. Não funciona: o método recebe uma **cópia** da referência, e trocar o parâmetro não muda a variável de quem chamou. Por isso ele **devolve** o texto e quem chama guarda: `seat = blankToNull(seat);`.
+
+### O menu não muda o modelo direto
+
+Na opção `[4]`, eu tinha feito `entry.setRating(...)` direto no `Main`. Isso pulava o `EntryService`, e Nota 6 era gravada. Agora o menu sempre chama `entryService.edit(...)`, dentro de `try/catch`, e quem garante a regra é o Serviço. Mesmo com um dropdown numa tela futura, a regra continua no Serviço, porque alguém pode mandar dados sem passar pela tela.
+
+### Listar os Registros de um Usuário
+
+`EntryRepository.findByUser(user)` e `EntryService.listByUser(user)`, no mesmo esquema das buscas do ticket 05: o menu não filtra `listAllEntries()`. Esse método volta no ticket 07 (histórico).
+
+### Nota com vírgula no terminal
+
+`new BigDecimal(text.replace(",", "."))`: o `BigDecimal` só entende ponto. Texto que não é número lança `NumberFormatException`, igual ao `Integer.parseInt`. A faixa de 0,5 a 5 **não** é conferida no menu, só no Serviço.
+
+### Menu mínimo
+
+A interface visual vai substituir o `Main`. Por isso o menu fica só com o necessário para eu conferir as regras na mão; o esforço vai para o Serviço e os testes, que são o que fica.

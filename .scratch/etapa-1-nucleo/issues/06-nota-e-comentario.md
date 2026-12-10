@@ -6,10 +6,10 @@ Plano: `../spec.md` (histórias 16 a 18 e 20)
 
 **Blocked by:** 05 (Registrar uma Sessão)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Nota vai de 0,5 a 5, em passos de 0,5, sem erro de arredondamento
-- [ ] Nota fora da escala ou fora dos passos de 0,5 dá aviso
-- [ ] Nota e comentário são opcionais
-- [ ] Editar assento, Nota e comentário de um Registro existente funciona
-- [ ] Testes pelo Serviço cobrem Notas válidas, inválidas e a edição
+- [x] Nota vai de 0,5 a 5, em passos de 0,5, sem erro de arredondamento
+- [x] Nota fora da escala ou fora dos passos de 0,5 dá aviso
+- [x] Nota e comentário são opcionais
+- [x] Editar assento, Nota e comentário de um Registro existente funciona
+- [x] Testes pelo Serviço cobrem Notas válidas, inválidas e a edição
